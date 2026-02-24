@@ -2256,6 +2256,437 @@
 // export default Login;
 
 
+// import React, { useState } from 'react';
+// import InputField from './common/InputField';
+// import Button from './common/Button';
+// import ToggleSwitch from './common/ToggleSwitch';
+// import FormContainer from './common/FormContainer';
+
+// const Login = () => {
+//   const [isSignUpActive, setIsSignUpActive] = useState(false);
+//   const [signInMethod, setSignInMethod] = useState('email');
+//   const [signUpMethod, setSignUpMethod] = useState('email');
+
+//   // Form state
+//   const [signUpData, setSignUpData] = useState({
+//     fullName: '',
+//     email: '',
+//     mobile: '',
+//     password: ''
+//   });
+
+//   const [signInData, setSignInData] = useState({
+//     email: '',
+//     mobile: '',
+//     password: '',
+//     rememberMe: false
+//   });
+
+//   const handleSignUpChange = (e) => {
+//     setSignUpData({
+//       ...signUpData,
+//       [e.target.name]: e.target.value
+//     });
+//   };
+
+//   const handleSignInChange = (e) => {
+//     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+//     setSignInData({
+//       ...signInData,
+//       [e.target.name]: value
+//     });
+//   };
+
+//   const handleSignUpSubmit = (e) => {
+//     e.preventDefault();
+//     console.log('Sign Up Data:', signUpData);
+//     // Add your sign up logic here
+//   };
+
+//   const handleSignInSubmit = (e) => {
+//     e.preventDefault();
+//     console.log('Sign In Data:', signInData);
+//     // Add your sign in logic here
+//   };
+
+//   // Pezzi Softech Logo SVG Component
+//   const PezziLogo = () => (
+//     <svg width="180" height="60" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" className="mb-6">
+//       <rect width="600" height="200" fill="transparent"/>
+//       <g transform="translate(60,60)">
+//         <circle cx="50" cy="40" r="35" fill="#2563EB"/>
+//         <circle cx="90" cy="40" r="30" fill="#2563EB"/>
+//         <circle cx="70" cy="20" r="30" fill="#2563EB"/>
+//         <rect x="40" y="40" width="80" height="35" fill="#2563EB"/>
+        
+//         {/* Tech circuit lines */}
+//         <line x1="55" y1="50" x2="85" y2="50" stroke="#ffffff" strokeWidth="4"/>
+//         <circle cx="55" cy="50" r="5" fill="#ffffff"/>
+//         <circle cx="85" cy="50" r="5" fill="#ffffff"/>
+//       </g>
+
+//       <text x="200" y="100" fontFamily="Arial, Helvetica, sans-serif" fontSize="48" fontWeight="bold" fill="#111827">
+//         Pezzi
+//       </text>
+
+//       <text x="200" y="140" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fill="#374151">
+//         Softech India LLP
+//       </text>
+
+//       <text x="200" y="170" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill="#6B7280">
+//         Cloud Payroll & Attendance Solutions
+//       </text>
+//     </svg>
+//   );
+
+//   return (
+//     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-blue-100 flex items-center justify-center p-4">
+      
+//       <div className="relative w-full max-w-4xl min-h-[550px] bg-white rounded-2xl shadow-2xl overflow-hidden">
+        
+//         {/* Sign Up Form */}
+//         <FormContainer 
+//           title="Create Account" 
+//           isActive={isSignUpActive} 
+//           isSignUp={true}
+//           onSubmit={handleSignUpSubmit}
+//         >
+//           <ToggleSwitch
+//             leftLabel="Email"
+//             rightLabel="Mobile"
+//             leftIcon="envelope"
+//             rightIcon="phone"
+//             checked={signUpMethod === 'mobile'}
+//             onChange={setSignUpMethod}
+//             leftValue="email"
+//             rightValue="mobile"
+//           />
+
+//           <InputField
+//             type="text"
+//             placeholder="Full Name"
+//             icon="user"
+//             name="fullName"
+//             value={signUpData.fullName}
+//             onChange={handleSignUpChange}
+//             required
+//           />
+
+//           {signUpMethod === 'email' ? (
+//             <InputField
+//               type="email"
+//               placeholder="Email Address"
+//               icon="envelope"
+//               name="email"
+//               value={signUpData.email}
+//               onChange={handleSignUpChange}
+//               required
+//             />
+//           ) : (
+//             <InputField
+//               type="tel"
+//               placeholder="Mobile Number"
+//               icon="phone"
+//               name="mobile"
+//               value={signUpData.mobile}
+//               onChange={handleSignUpChange}
+//               pattern="[0-9]{10}"
+//               title="Please enter 10 digit mobile number"
+//               required
+//             />
+//           )}
+
+//           <InputField
+//             type="password"
+//             placeholder="Password"
+//             icon="lock"
+//             name="password"
+//             value={signUpData.password}
+//             onChange={handleSignUpChange}
+//             required
+//           />
+
+//           <Button type="submit" variant="primary">
+//             Sign Up
+//           </Button>
+//         </FormContainer>
+
+//         {/* Sign In Form */}
+//         <FormContainer 
+//           title="Sign in" 
+//           isActive={isSignUpActive} 
+//           isSignUp={false}
+//           onSubmit={handleSignInSubmit}
+//         >
+//           {/* Add Logo at the top of Sign In form */}
+//           {/* <div className="flex justify-center mb-2">
+//             <PezziLogo />
+//           </div> */}
+
+//           <ToggleSwitch
+//             leftLabel="Email"
+//             rightLabel="Mobile"
+//             leftIcon="envelope"
+//             rightIcon="phone"
+//             checked={signInMethod === 'mobile'}
+//             onChange={setSignInMethod}
+//             leftValue="email"
+//             rightValue="mobile"
+//           />
+
+//           {signInMethod === 'email' ? (
+//             <InputField
+//               type="email"
+//               placeholder="Email Address"
+//               icon="envelope"
+//               name="email"
+//               value={signInData.email}
+//               onChange={handleSignInChange}
+//               required
+//             />
+//           ) : (
+//             <InputField
+//               type="tel"
+//               placeholder="Mobile Number"
+//               icon="phone"
+//               name="mobile"
+//               value={signInData.mobile}
+//               onChange={handleSignInChange}
+//               pattern="[0-9]{10}"
+//               title="Please enter 10 digit mobile number"
+//               required
+//             />
+//           )}
+
+//           <InputField
+//             type="password"
+//             placeholder="Password"
+//             icon="lock"
+//             name="password"
+//             value={signInData.password}
+//             onChange={handleSignInChange}
+//             required
+//           />
+
+//           <div className="flex items-center justify-between w-full my-2.5">
+//             <label className="flex items-center text-sm text-gray-600">
+//               <input 
+//                 type="checkbox" 
+//                 name="rememberMe"
+//                 checked={signInData.rememberMe}
+//                 onChange={handleSignInChange}
+//                 className="mr-2 rounded" 
+//               />
+//               Remember me
+//             </label>
+//             <a href="#" className="text-sm text-gray-600 hover:text-[#4361ee]">
+//               Forgot password?
+//             </a>
+//           </div>
+
+//           <Button type="submit" variant="primary">
+//             Sign In
+//           </Button>
+
+//           {/* Register Link for New Users */}
+//           <p className="mt-4 text-sm text-gray-600">
+//             New user?{' '}
+//             <button
+//               type="button"
+//               onClick={() => setIsSignUpActive(true)}
+//               className="text-[#4361ee] font-semibold hover:underline focus:outline-none"
+//             >
+//               Register here
+//             </button>
+//           </p>
+//         </FormContainer>
+
+//         {/* Overlay Container */}
+//         <div className={`absolute top-0 left-0 md:left-1/2 w-full md:w-1/2 h-full overflow-hidden transition-all duration-700 ease-in-out z-20 ${
+//           isSignUpActive ? 'md:-translate-x-full' : 'md:translate-x-0'
+//         }`}>
+//           <div className={`relative -left-full md:-left-full w-full md:w-[200%] h-full bg-gradient-to-r from-[#4361ee] to-[#3a0ca3] text-white transition-all duration-700 ease-in-out ${
+//             isSignUpActive ? 'md:translate-x-1/2' : 'md:translate-x-0'
+//           }`}>
+            
+//             {/* Overlay Left - Shown when Sign Up is active */}
+//             <div className={`absolute w-full md:w-1/2 h-full flex flex-col justify-center items-center text-center p-8 transition-all duration-700 ease-in-out top-0 left-0 ${
+//               isSignUpActive ? 'md:translate-x-0 opacity-100' : 'md:-translate-x-1/5 opacity-0'
+//             }`}>
+//               <h1 className="text-3xl font-bold mb-4">Welcome Back!</h1>
+//               <p className="mb-4">Already have an account?</p>
+              
+//               {/* Toggle Switch for Sign In Method */}
+//               <div className="bg-white/20 rounded-full p-2 mb-6 w-full max-w-[250px]">
+//                 <div className="flex items-center justify-center gap-2">
+//                   <span className={`text-sm font-medium transition-colors ${
+//                     signInMethod === 'email' ? 'text-white' : 'text-white/60'
+//                   }`}>
+//                     <i className="fas fa-envelope mr-1"></i>
+//                     Email
+//                   </span>
+                  
+//                   <label className="switch">
+//                     <input 
+//                       type="checkbox" 
+//                       checked={signInMethod === 'mobile'}
+//                       onChange={(e) => setSignInMethod(e.target.checked ? 'mobile' : 'email')}
+//                     />
+//                     <span className="slider round bg-white/30"></span>
+//                   </label>
+
+//                   <span className={`text-sm font-medium transition-colors ${
+//                     signInMethod === 'mobile' ? 'text-white' : 'text-white/60'
+//                   }`}>
+//                     <i className="fas fa-phone mr-1"></i>
+//                     Mobile
+//                   </span>
+//                 </div>
+//               </div>
+
+//               <Button 
+//                 onClick={() => setIsSignUpActive(false)}
+//                 variant="ghost"
+//                 className="mt-2"
+//               >
+//                 Sign In with {signInMethod === 'email' ? 'Email' : 'Mobile'}
+//               </Button>
+//             </div>
+
+//             {/* Overlay Right - Shown when Sign In is active - WITH PEZZI LOGO */}
+//             <div className={`absolute w-full md:w-1/2 h-full flex flex-col justify-center items-center p-8 transition-all duration-700 ease-in-out top-0 right-0 ${
+//               isSignUpActive ? 'md:translate-x-0 opacity-0' : 'md:translate-x-0 opacity-100'
+//             }`}>
+//               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md">
+//                 <svg width="100%" height="auto" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+//                   <rect width="600" height="200" fill="transparent"/>
+//                   <g transform="translate(60,60)">
+//                     <circle cx="50" cy="40" r="35" fill="#ffffff"/>
+//                     <circle cx="90" cy="40" r="30" fill="#ffffff"/>
+//                     <circle cx="70" cy="20" r="30" fill="#ffffff"/>
+//                     <rect x="40" y="40" width="80" height="35" fill="#ffffff"/>
+                    
+//                     {/* Tech circuit lines */}
+//                     <line x1="55" y1="50" x2="85" y2="50" stroke="#4361ee" strokeWidth="4"/>
+//                     <circle cx="55" cy="50" r="5" fill="#4361ee"/>
+//                     <circle cx="85" cy="50" r="5" fill="#4361ee"/>
+//                   </g>
+
+//                   <text x="200" y="100" fontFamily="Arial, Helvetica, sans-serif" fontSize="48" fontWeight="bold" fill="#ffffff">
+//                     Pezzi
+//                   </text>
+
+//                   <text x="200" y="140" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fill="#ffffff" opacity="0.9">
+//                     Softech India LLP
+//                   </text>
+
+//                   <text x="200" y="170" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill="#ffffff" opacity="0.8">
+//                     Cloud Payroll & Attendance Solutions
+//                   </text>
+//                 </svg>
+                
+//                 {/* <p className="text-white/90 text-center mt-6 text-lg">
+//                   Your trusted partner for<br/>Payroll & Attendance Management
+//                 </p> */}
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+
+//       <style>{`
+//         /* Toggle Switch Styles */
+//         .switch {
+//           position: relative;
+//           display: inline-block;
+//           width: 50px;
+//           height: 24px;
+//           margin: 0 8px;
+//         }
+
+//         .switch input {
+//           opacity: 0;
+//           width: 0;
+//           height: 0;
+//         }
+
+//         .slider {
+//           position: absolute;
+//           cursor: pointer;
+//           top: 0;
+//           left: 0;
+//           right: 0;
+//           bottom: 0;
+//           background-color: #ccc;
+//           transition: .3s;
+//         }
+
+//         .slider:before {
+//           position: absolute;
+//           content: "";
+//           height: 18px;
+//           width: 18px;
+//           left: 3px;
+//           bottom: 3px;
+//           background-color: white;
+//           transition: .3s;
+//         }
+
+//         input:checked + .slider {
+//           background-color: #4361ee;
+//         }
+
+//         input:focus + .slider {
+//           box-shadow: 0 0 1px #4361ee;
+//         }
+
+//         input:checked + .slider:before {
+//           transform: translateX(26px);
+//         }
+
+//         .slider.round {
+//           border-radius: 24px;
+//         }
+
+//         .slider.round:before {
+//           border-radius: 50%;
+//         }
+
+//         .method-container {
+//           display: flex;
+//           align-items: center;
+//           justify-content: center;
+//           margin-bottom: 20px;
+//           background: #f3f4f6;
+//           padding: 8px 16px;
+//           border-radius: 40px;
+//           width: 100%;
+//         }
+
+//         .method-label {
+//           display: flex;
+//           align-items: center;
+//           gap: 6px;
+//           font-size: 14px;
+//           color: #4b5563;
+//         }
+
+//         .method-label.active {
+//           color: #4361ee;
+//           font-weight: 500;
+//         }
+
+//         .method-label i {
+//           font-size: 14px;
+//         }
+//       `}</style>
+//     </div>
+//   );
+// };
+
+// export default Login;
+
+
 import React, { useState } from 'react';
 import InputField from './common/InputField';
 import Button from './common/Button';
@@ -2309,35 +2740,42 @@ const Login = () => {
     // Add your sign in logic here
   };
 
-  // Pezzi Softech Logo SVG Component
-  const PezziLogo = () => (
-    <svg width="180" height="60" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" className="mb-6">
-      <rect width="600" height="200" fill="transparent"/>
-      <g transform="translate(60,60)">
-        <circle cx="50" cy="40" r="35" fill="#2563EB"/>
-        <circle cx="90" cy="40" r="30" fill="#2563EB"/>
-        <circle cx="70" cy="20" r="30" fill="#2563EB"/>
-        <rect x="40" y="40" width="80" height="35" fill="#2563EB"/>
-        
-        {/* Tech circuit lines */}
-        <line x1="55" y1="50" x2="85" y2="50" stroke="#ffffff" strokeWidth="4"/>
-        <circle cx="55" cy="50" r="5" fill="#ffffff"/>
-        <circle cx="85" cy="50" r="5" fill="#ffffff"/>
-      </g>
+  // Pezzi Softech Logo SVG Component - FIXED VERSION
+  const PezziLogo = ({ isWhite = false }) => {
+    const primaryColor = isWhite ? '#ffffff' : '#2563EB';
+    const textColor = isWhite ? '#ffffff' : '#111827';
+    const subTextColor = isWhite ? '#ffffff' : '#374151';
+    const taglineColor = isWhite ? '#ffffff' : '#6B7280';
+    
+    return (
+      <svg width="100%" height="60" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style={{ maxWidth: '100%' }}>
+        <rect width="600" height="200" fill="transparent"/>
+        <g transform="translate(60,60)">
+          <circle cx="50" cy="40" r="35" fill={primaryColor}/>
+          <circle cx="90" cy="40" r="30" fill={primaryColor}/>
+          <circle cx="70" cy="20" r="30" fill={primaryColor}/>
+          <rect x="40" y="40" width="80" height="35" fill={primaryColor}/>
+          
+          {/* Tech circuit lines */}
+          <line x1="55" y1="50" x2="85" y2="50" stroke={isWhite ? "#4361ee" : "#ffffff"} strokeWidth="4"/>
+          <circle cx="55" cy="50" r="5" fill={isWhite ? "#4361ee" : "#ffffff"}/>
+          <circle cx="85" cy="50" r="5" fill={isWhite ? "#4361ee" : "#ffffff"}/>
+        </g>
 
-      <text x="200" y="100" fontFamily="Arial, Helvetica, sans-serif" fontSize="48" fontWeight="bold" fill="#111827">
-        Pezzi
-      </text>
+        <text x="200" y="100" fontFamily="Arial, Helvetica, sans-serif" fontSize="48" fontWeight="bold" fill={textColor}>
+          Pezzi
+        </text>
 
-      <text x="200" y="140" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fill="#374151">
-        Softech India LLP
-      </text>
+        <text x="200" y="140" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fill={subTextColor}>
+          Softech India LLP
+        </text>
 
-      <text x="200" y="170" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill="#6B7280">
-        Cloud Payroll & Attendance Solutions
-      </text>
-    </svg>
-  );
+        <text x="200" y="170" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill={taglineColor}>
+          Cloud Payroll & Attendance Solutions
+        </text>
+      </svg>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-100 to-blue-100 flex items-center justify-center p-4">
@@ -2419,9 +2857,9 @@ const Login = () => {
           onSubmit={handleSignInSubmit}
         >
           {/* Add Logo at the top of Sign In form */}
-          {/* <div className="flex justify-center mb-2">
-            <PezziLogo />
-          </div> */}
+          <div className="flex justify-center mb-2 w-full">
+            <PezziLogo isWhite={false} />
+          </div>
 
           <ToggleSwitch
             leftLabel="Email"
@@ -2557,37 +2995,12 @@ const Login = () => {
             <div className={`absolute w-full md:w-1/2 h-full flex flex-col justify-center items-center p-8 transition-all duration-700 ease-in-out top-0 right-0 ${
               isSignUpActive ? 'md:translate-x-0 opacity-0' : 'md:translate-x-0 opacity-100'
             }`}>
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md">
-                <svg width="100%" height="auto" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="600" height="200" fill="transparent"/>
-                  <g transform="translate(60,60)">
-                    <circle cx="50" cy="40" r="35" fill="#ffffff"/>
-                    <circle cx="90" cy="40" r="30" fill="#ffffff"/>
-                    <circle cx="70" cy="20" r="30" fill="#ffffff"/>
-                    <rect x="40" y="40" width="80" height="35" fill="#ffffff"/>
-                    
-                    {/* Tech circuit lines */}
-                    <line x1="55" y1="50" x2="85" y2="50" stroke="#4361ee" strokeWidth="4"/>
-                    <circle cx="55" cy="50" r="5" fill="#4361ee"/>
-                    <circle cx="85" cy="50" r="5" fill="#4361ee"/>
-                  </g>
-
-                  <text x="200" y="100" fontFamily="Arial, Helvetica, sans-serif" fontSize="48" fontWeight="bold" fill="#ffffff">
-                    Pezzi
-                  </text>
-
-                  <text x="200" y="140" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fill="#ffffff" opacity="0.9">
-                    Softech India LLP
-                  </text>
-
-                  <text x="200" y="170" fontFamily="Arial, Helvetica, sans-serif" fontSize="18" fill="#ffffff" opacity="0.8">
-                    Cloud Payroll & Attendance Solutions
-                  </text>
-                </svg>
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-md w-full">
+                <PezziLogo isWhite={true} />
                 
-                {/* <p className="text-white/90 text-center mt-6 text-lg">
+                <p className="text-white/90 text-center mt-6 text-lg">
                   Your trusted partner for<br/>Payroll & Attendance Management
-                </p> */}
+                </p>
               </div>
             </div>
           </div>
